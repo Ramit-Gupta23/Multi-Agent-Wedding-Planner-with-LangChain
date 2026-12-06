@@ -18,7 +18,7 @@ subagent1 = create_agent(
     model=gemini_model,
     tools=[search_web],
     name="SubAgent1",
-    system_prompt="You are a Research Agent. Search the web and collect relevant facts, recent developments, statistics and reliable sources about the given topic. Return structured research findings."
+    system_prompt="You are a Wedding Venue and Vendor Research Agent. Research suitable wedding venues, hotels, photographers, caterers, decorators and other wedding service providers. Consider the user's location, budget and preferences. Return relevant findings with source links."
 )
 
 logging.info("initializing SubAgent2...")
@@ -26,9 +26,8 @@ subagent2 = create_agent(
     model=gemini_model,
     tools=[search_web],
     name="SubAgent2",
-    system_prompt="You are an Analysis Agent. Analyze the given topic critically. Identify advantages, disadvantages, comparisons, limitations and gaps. Use web search whenever additional information is needed."
+    system_prompt="You are a Wedding Planning and Budget Agent. Research wedding themes, decoration ideas, catering options, wedding trends and budget-friendly planning strategies. Suggest practical ideas based on the user's requirements and provide estimated costs only when supported by sources."
 )
-
 @tool
 def delegate_to_subagent1(query: str) -> str:
     """Search the web for a given topic by delegating the task to SubAgent1 to do so"""
